@@ -17,6 +17,7 @@ rust   = "1.99.1"
 # Using local korin while in development
 # "github:zerodahero/korin" = "0.1.0"
 # "cargo:ssh://git@github.com/zerodahero/korin" = "branch:main"
+"packslip:github.com/zerodahero/korin" = { version = "0.3.0", minimum_release_age = "0s" }
 
 [settings]
 # tools can read the versions files used by other version managers

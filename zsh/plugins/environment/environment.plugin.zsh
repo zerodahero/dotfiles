@@ -8,6 +8,7 @@ ZLE_REMOVE_SUFFIX_CHARS=""
 
 export EDITOR='nvim'
 export PAGER='less'
+export HOMEBREW_NO_ANALYTICS=1
 # -R colors, -F quit if one screen, -i smart-case search, -X keep output on screen after quit
 export LESS='-RFiX --mouse'
 export MANPAGER='nvim +Man!'

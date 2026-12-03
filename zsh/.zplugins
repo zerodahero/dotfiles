@@ -1,6 +1,5 @@
 ## Init
 $ZSH_CUSTOM/plugins/p10k-instaprompt conditional:is_p10k
-mattmc3/zephyr path:plugins/homebrew
 $ZSH_CUSTOM/plugins/environment
 
 ## Completions

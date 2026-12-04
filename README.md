@@ -137,24 +137,28 @@ non-GitHub taps are unsupported.
 
 ## Gotcha: relocating a tool breaks the shell cache
 
-`zsh/plugins/mise/mise.plugin.zsh` uses `cached-eval`, which caches the *output*
-of `mise activate zsh` under `~/.cache/zsh/cached-eval/`. That output contains
-the **absolute path** of the binary. Move or reinstall a cached tool and every
-new shell errors:
+`cached-eval` (from zephyr's `lib/bootstrap.zsh`, loaded in `zsh/.zplugins`)
+caches the *output* of a tool's shell init under `~/.cache/zsh/cached-eval/`.
+The mise and tools plugins use it for `fnox` and `intelli-shell`.
+That output contains the **absolute path** of the binary. Move or reinstall a
+cached tool and every new shell errors:
 
 ```
-_mise_hook:1: no such file or directory: /opt/homebrew/bin/mise
+_fnox_hook:1: no such file or directory: /opt/homebrew/bin/fnox
 ```
 
-The cache does not notice the binary moved. Clear the stale entry; it
-regenerates on the next shell:
+The cache does not notice the binary moved. Clear the cache; it regenerates
+on the next shell:
 
 ```sh
-rm ~/.cache/zsh/cached-eval/mise.zsh
+cached-eval --clear
 ```
 
-This applies to every `cached-eval` entry — `mise`, `fnox`, `thefuck`,
-`intelli-shell`. Find dangling ones with:
+`mise activate zsh` is **not** cached. Its output starts with a literal
+`export PATH='...'`, so a cached copy resets PATH to the value from when the
+cache was written.
+
+Find dangling entries with:
 
 ```sh
 grep -rl '/opt/homebrew/bin' ~/.cache/zsh/cached-eval/

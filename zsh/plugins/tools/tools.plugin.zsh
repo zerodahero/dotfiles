@@ -9,6 +9,4 @@ export INTELLI_BOOKMARK_HOTKEY='^b'
 export INTELLI_SEARCH_HOTKEY='^X^S'
 export INTELLI_FIX_HOTKEY='^X^F'        # off bare ^x
 export INTELLI_VARIABLE_HOTKEY='^X^V'   # off ^l
-cached-eval 'intelli-shell' intelli-shell init zsh
-
-cached-eval 'thefuck' thefuck --alias
+cached-eval intelli-shell init zsh

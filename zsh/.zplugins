@@ -1,5 +1,7 @@
 ## Init
 $ZSH_CUSTOM/plugins/p10k-instaprompt conditional:is_p10k
+# Defines cached-eval, used by the mise and tools plugins.
+mattmc3/zephyr path:lib/bootstrap.zsh
 $ZSH_CUSTOM/plugins/environment
 
 ## Completions

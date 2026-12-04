@@ -6,5 +6,6 @@
   mise completion zsh >| $comp
 } ${(%):-%N}
 
-cached-eval 'mise' mise activate zsh
-cached-eval 'fnox' fnox activate zsh
+# Not cached: the activate output embeds a PATH snapshot that goes stale.
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+cached-eval fnox activate zsh

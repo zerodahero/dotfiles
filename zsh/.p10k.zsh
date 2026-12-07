@@ -1839,7 +1839,7 @@
   typeset -g POWERLEVEL9K_DISABLE_HOT_RELOAD=true
 
   # Past prompts collapse to the prompt character and the command start
-  # time, like the Oh My Posh transient prompt. Pre-prompt shows the full
+  # time. Pre-prompt shows the full
   # prompt; post-prompt (after Enter) hides line 1 and shows cmd_start.
   function p10k-on-pre-prompt() {
     p10k display '1'=show '2/right/cmd_start'=hide

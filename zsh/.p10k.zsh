@@ -112,7 +112,8 @@
     time                    # current time
     # =========================[ Line #2 ]=========================
     newline
-    # ip                    # ip address and bandwidth usage for a specified network interface
+    cmd_start               # command start time, shown only in past prompts (see hooks below)
+    # ip                   # ip address and bandwidth usage for a specified network interface
     # public_ip             # public IP address
     # proxy                 # system-wide http/https/ftp proxy
     # battery               # internal battery
@@ -1816,7 +1817,8 @@
   #   - always:   Trim down prompt when accepting a command line.
   #   - same-dir: Trim down prompt when accepting a command line unless this is the first command
   #               typed after changing current working directory.
-  typeset -g POWERLEVEL9K_TRANSIENT_PROMPT=always
+  # Off: the p10k-on-*-prompt hooks below do this, and keep the time.
+  typeset -g POWERLEVEL9K_TRANSIENT_PROMPT=off
 
   # Instant prompt mode.
   #
@@ -1835,6 +1837,26 @@
   # can slow down prompt by 1-2 milliseconds, so it's better to keep it turned off unless you
   # really need it.
   typeset -g POWERLEVEL9K_DISABLE_HOT_RELOAD=true
+
+  # Past prompts collapse to the prompt character and the command start
+  # time, like the Oh My Posh transient prompt. Pre-prompt shows the full
+  # prompt; post-prompt (after Enter) hides line 1 and shows cmd_start.
+  function p10k-on-pre-prompt() {
+    p10k display '1'=show '2/right/cmd_start'=hide
+  }
+  function p10k-on-post-prompt() {
+    local fmt='%D{%H:%M:%S}'
+    typeset -g _p10k_cmd_start=${(%)fmt}
+    p10k display '1'=hide '2/right/cmd_start'=show
+  }
+
+  # Dark gray text with no background, and no powerline caps around it.
+  # -e expands $_p10k_cmd_start each time the prompt is drawn.
+  function prompt_cmd_start() {
+    p10k segment -b '' -f 8 -e -t '$_p10k_cmd_start'
+  }
+  typeset -g POWERLEVEL9K_CMD_START_RIGHT_PROMPT_FIRST_SEGMENT_START_SYMBOL='%{%}'
+  typeset -g POWERLEVEL9K_CMD_START_RIGHT_PROMPT_LAST_SEGMENT_END_SYMBOL='%{%}'
 
   # If p10k is already loaded, reload configuration.
   # This works even with POWERLEVEL9K_DISABLE_HOT_RELOAD=true.

@@ -32,5 +32,15 @@ else
 fi
 
 tuicr -r "$range" "$@"
+local ret=$?
+
+# tuicr turns on the kitty keyboard protocol, which reports key releases. The
+# release of the quit key can arrive after tuicr exits, as `\e[113;1:3u`. zle
+# then reads ESC as vicmd and `:` as execute-named-cmd, leaving `3u` typed in.
+# Drop any such input that is still pending.
+local junk
+while read -rsk -t 0.05 junk; do :; done
+
+return ret
 
 # vi: set ft=zsh:

@@ -18,3 +18,8 @@ zstyle -e ':completion:*:hosts' hosts 'reply=(
   ${=${${${${(@M)${(f)"$(cat ~/.ssh/config 2>/dev/null)"}:#Host *}#Host }:#*\**}:#*\?*}}
   ${=${${(f)"$(cat {/etc/ssh/ssh_,~/.ssh/}known_hosts(|2)(N) 2>/dev/null)"}%%[#| ]*}//,/ }
 )'
+
+# Accept the highlighted completion with ctrl-y, like blink.cmp in nvim.
+# accept-line in menuselect only takes the match; it does not run the command.
+zmodload -i zsh/complist
+bindkey -M menuselect '^y' accept-line
